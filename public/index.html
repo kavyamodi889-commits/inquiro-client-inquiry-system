@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INQUIRO – Client Inquiry &amp; Management System</title>
+  <meta name="description" content="Smarter Inquiries. Better Relationships. Premium Enterprise Client Inquiry &amp; Management System.">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Scroll Reading Progress Indicator -->
+  <div class="scroll-progress-line" id="scrollProgressLine"></div>
+
+  <!-- ============================================================
+       FLOATING GLASSMORPHISM NAVBAR
+       ============================================================ -->
+  <div class="floating-glass-nav-wrapper">
+    <nav class="navbar navbar-expand-lg floating-glass-nav" id="mainGlassNavbar">
+      <div class="container-fluid px-1">
+        <a class="navbar-brand" href="/">
+          <div class="brand-icon">
+            <svg viewBox="0 0 44 44" class="brand-emblem-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="emblemTeal" x1="6" y1="6" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#73A9B2"/>
+                  <stop offset="60%" stop-color="#5A8D96"/>
+                  <stop offset="100%" stop-color="#3A666E"/>
+                </linearGradient>
+                <linearGradient id="emblemAmber" x1="22" y1="18" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFAB5E"/>
+                  <stop offset="50%" stop-color="#DE8638"/>
+                  <stop offset="100%" stop-color="#B86620"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="40" height="40" rx="12" fill="#0F172A"/>
+              <circle cx="20" cy="20" r="11" stroke="url(#emblemTeal)" stroke-width="3" stroke-linecap="round" stroke-dasharray="52 14" stroke-dashoffset="-4"/>
+              <circle cx="20" cy="20" r="3.5" fill="#FFFFFF"/>
+              <circle cx="20" cy="20" r="1.5" fill="#5A8D96"/>
+              <path d="M26 26L34 34M31 24L36 29" stroke="url(#emblemAmber)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polygon points="32,8 33.5,12 36,13.5 33.5,15 32,19 30.5,15 28,13.5 30.5,12" fill="#DE8638"/>
+            </svg>
+          </div>
+          <span class="brand-text">INQU<span class="brand-text-teal">I</span><span class="brand-text-amber">RO</span><span class="brand-text-dot"></span></span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none px-2" type="button" data-bs-toggle="collapse" data-bs-target="#inquiroNav" aria-controls="inquiroNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-2 text-dark"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="inquiroNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+            <li class="nav-item"><a class="nav-link" href="#inquiry-form">Submit Inquiry</a></li>
+            <li class="nav-item"><a class="nav-link text-primary fw-semibold" href="/track-inquiry"><i class="bi bi-geo-alt me-1"></i> Track Inquiry</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+            <a href="/login.html" class="nav-glass-btn">
+              <i class="bi bi-shield-lock"></i>
+              <span>Admin Portal</span>
+            </a>
+            <a href="#inquiry-form" class="nav-glass-btn-primary">
+              <i class="bi bi-send-fill"></i>
+              <span>Inquire Now</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ============================================================
+       ULTRA HERO — ANIMATED MESH + PARTICLES + TYPEWRITER
+       ============================================================ -->
+    <!-- ============================================================
+       REFERENCE-INSPIRED 3D HERO SHOWCASE FRAME
+       ============================================================ -->
+    <!-- ============================================================
+       PREMIUM LIGHT-LUXURY HERO SECTION — HARMONIZED WITH BRAND
+       ============================================================ -->
+    <!-- ============================================================
+       REFERENCE-INSPIRED LIGHT-LUXURY 3D HERO SHOWCASE
+       Harmonized Color Palette: Slate Teal (#5A8D96) & Warm Amber (#DE8638)
+       ============================================================ -->
+  <header id="home" class="hero-showcase-wrapper">
+    <!-- Ambient Radial Glow Layers matching Website Palette -->
+    <div class="hero-ambient-mesh mesh-teal"></div>
+    <div class="hero-ambient-mesh mesh-amber"></div>
+    <div class="hero-ambient-mesh mesh-center"></div>
+
+    <!-- Geometric Micro-Dot Grid Backdrop -->
+    <div class="hero-dot-grid"></div>
+
+    <div class="container hero-container position-relative" style="z-index: 2;">
+      <!-- Master 3D Showcase Frame / Stage -->
+      <div class="hero-showcase-stage" id="heroShowcaseStage">
+
+        <div class="row align-items-center g-4 g-xl-5">
+
+          <!-- LEFT COLUMN: Typography, CTAs, Quick Track & Testimonial Card -->
+          <div class="col-lg-6 hero-left-column">
+
+            <!-- Pill Tag Badge -->
+            <div class="hero-pill-badge-unified">
+              <span class="badge-sparkle-icon">✨</span>
+              <span><strong>NEXT-GEN INQUIRY INTELLIGENCE</strong> &bull; MySQL 8 Engine</span>
+            </div>
+
+            <!-- Masterpiece Headline -->
+            <h1 class="hero-main-title">
+              Every Client Inquiry.<br>
+              <span class="hero-main-gradient">Orchestrated with Precision.</span>
+            </h1>
+
+            <!-- Body Description -->
+            <p class="hero-main-description">
+              Transform fragmented client intake into structured real-time workflows. Instant auto-acknowledgments, zero-friction tracking, and sub-second enterprise persistence.
+            </p>
+
+            <!-- Action Row: Submit Inquiry + Quick Track Pill Bar + Admin -->
+            <div class="hero-action-group">
+              <a href="#inquiry-form" class="btn-hero-primary">
+                <i class="bi bi-send-fill me-2"></i> Submit Inquiry
+              </a>
+
+              <div class="hero-quick-track-dock">
+                <i class="bi bi-search search-dock-icon"></i>
+                <input type="text" id="heroTrackingInput" placeholder="Quick Track: e.g. INQ-2026-..." autocomplete="off">
+                <button type="button" id="btnHeroQuickTrack" class="btn-dock-track" title="Track Inquiry Status">
+                  <i class="bi bi-arrow-right"></i>
+                </button>
+              </div>
+
+              <a href="/login.html" class="btn-hero-ghost" title="Admin Portal">
+                <i class="bi bi-shield-lock me-1"></i> Admin
+              </a>
+            </div>
+
+            <!-- Subtle Hairline Divider -->
+            <div class="hero-stage-divider"></div>
+
+            <!-- Reference-Style Floating Frosted Glass Testimonial Card -->
+            <div class="hero-testimonial-glass-card">
+              <div class="testimonial-quote-symbol"><i class="bi bi-quote"></i></div>
+              <p class="testimonial-quote-text">
+                "Working with INQUIRO accelerated our client inquiry turnaround from 4 hours to 24ms. The live zero-friction public tracking is world-class."
+              </p>
+              <div class="testimonial-footer">
+                <div class="testimonial-avatar">
+                  <span>MV</span>
+                </div>
+                <div class="testimonial-meta">
+                  <strong class="author-name">Marcus Vance</strong>
+                  <span class="author-role">VP of Operations, Global SaaS</span>
+                </div>
+                <div class="testimonial-verified ms-auto">
+                  <i class="bi bi-patch-check-fill text-success me-1"></i> Verified Client
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: Master Cockpit with Satellite Telemetry Chips -->
+          <div class="col-lg-6 hero-right-column">
+            <div class="hero-3d-matrix-viewport" id="heroMatrixViewport">
+
+              <!-- 3D Tilting Platform -->
+              <div class="hero-3d-isometric-deck" id="heroIsometricDeck">
+
+                <!-- Ambient Radial Glow Core -->
+                <div class="cockpit-ambient-glow"></div>
+
+                <!-- Floating Satellite Chip 1 (Top Left) -->
+                <div class="cockpit-float-chip chip-sat-top-left">
+                  <div class="cfloat-icon bg-teal-soft text-teal"><i class="bi bi-shield-check"></i></div>
+                  <div class="cfloat-meta">
+                    <strong>256-Bit Shield</strong>
+                    <span class="cfloat-sub">Strict CSRF &bull; Bcrypt</span>
+                  </div>
+                </div>
+
+                <!-- Floating Satellite Chip 2 (Top Right) -->
+                <div class="cockpit-float-chip chip-sat-top-right">
+                  <div class="cfloat-icon bg-amber-soft text-amber"><i class="bi bi-database-fill"></i></div>
+                  <div class="cfloat-meta">
+                    <strong>MySQL 8 Core</strong>
+                    <span class="cfloat-sub">24ms Relational Buffer</span>
+                  </div>
+                </div>
+
+                <!-- Floating Satellite Chip 3 (Bottom Left) -->
+                <div class="cockpit-float-chip chip-sat-bottom-left">
+                  <div class="cfloat-icon bg-amber-soft text-amber"><i class="bi bi-geo-alt-fill"></i></div>
+                  <div class="cfloat-meta">
+                    <strong>Public Tracking</strong>
+                    <span class="cfloat-sub">Direct Zero-OTP Status</span>
+                  </div>
+                </div>
+
+                <!-- Floating Satellite Chip 4 (Bottom Right) -->
+                <div class="cockpit-float-chip chip-sat-bottom-right">
+                  <div class="cfloat-icon bg-teal-soft text-teal"><i class="bi bi-envelope-check-fill"></i></div>
+                  <div class="cfloat-meta">
+                    <strong>Auto-ACK Transport</strong>
+                    <span class="cfloat-sub">Nodemailer &bull; Instant</span>
+                  </div>
+                </div>
+
+                <!-- UNIFIED COMMAND GLASS CONSOLE -->
+                <div class="matrix-card-main cockpit-master-card" id="matrixMainCard">
+                  
+                  <!-- Top Live Row: ID Tag + In Progress Badge -->
+                  <div class="cticket-top-strip">
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="cstatus-live-beacon"></span>
+                      <span class="cticket-id-code font-monospace" id="matrixLiveId">INQ-2026-94C8E6</span>
+                    </div>
+                    <span class="badge-status-progress" id="matrixLiveStatus">In Progress</span>
+                  </div>
+
+                  <!-- Client Row: Avatar + Name + Service + 24ms SLA -->
+                  <div class="cticket-profile-block">
+                    <div class="mcard-avatar cprofile-avatar">SR</div>
+                    <div class="cprofile-info">
+                      <strong class="cprofile-name" id="matrixLiveName">Sophia Reynolds</strong>
+                      <span class="cprofile-service" id="matrixLiveService">Web &amp; Cloud Infrastructure</span>
+                    </div>
+                    <div class="ms-auto text-end">
+                      <span class="cticket-sla-pill"><i class="bi bi-lightning-charge-fill text-amber me-1"></i>24ms SLA</span>
+                    </div>
+                  </div>
+
+                  <!-- 4-Stage Connected Lifecycle Stepper -->
+                  <div class="cticket-stepper-wrap">
+                    <div class="cstep-track">
+                      <div class="cstep-progress-bar"></div>
+                    </div>
+                    <div class="cstep-items-row">
+                      <div class="cstep-item done">
+                        <div class="cstep-bubble"><i class="bi bi-check-lg"></i></div>
+                      </div>
+                      <div class="cstep-item done">
+                        <div class="cstep-bubble"><i class="bi bi-check-lg"></i></div>
+                      </div>
+                      <div class="cstep-item active">
+                        <div class="cstep-bubble pulse"><span class="cstep-dot"></span></div>
+                      </div>
+                      <div class="cstep-item pending">
+                        <div class="cstep-bubble"><span>4</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Cockpit Action Footer Row -->
+                  <div class="cockpit-footer-row">
+                    <div class="cockpit-footer-status">
+                      <small class="text-secondary font-monospace" style="font-size: 11px;">MySQL 8 &bull; Persisted (Row #31)</small>
+                    </div>
+                    <button type="button" class="btn-cockpit-simulate" id="btnMatrixSimulate" title="Simulate Live Client Ingestion Event">
+                      <i class="bi bi-play-circle-fill text-amber me-1"></i>
+                      <span>Simulate Event</span>
+                    </button>
+                  </div>
+
+                </div><!-- /cockpit-master-card -->
+
+                <!-- Bottom Telemetry Status Pill -->
+                <div class="matrix-deck-status-bar">
+                  <span class="orbit-live-dot"></span>
+                  <span>Active 3D Telemetry Grid &bull; 6/6 Relational Persistence Nodes</span>
+                </div>
+
+              </div><!-- /hero-3d-isometric-deck -->
+
+            </div><!-- /hero-3d-matrix-viewport -->
+          </div>
+
+        <!-- Integrated Stats Counter Row at Bottom of Stage -->
+        <div class="hero-bottom-stats-strip">
+          <div class="hero-stat-item">
+            <span class="hero-stat-num" data-target="500">500</span><span class="hero-stat-unit">+</span>
+            <span class="hero-stat-label">Clients Served</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num" data-target="99.9">99.9</span><span class="hero-stat-unit">%</span>
+            <span class="hero-stat-label">Uptime SLA</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num" data-target="24">24</span><span class="hero-stat-unit">ms</span>
+            <span class="hero-stat-label">Avg Dispatch Latency</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num" data-target="10">10</span><span class="hero-stat-unit">K+</span>
+            <span class="hero-stat-label">Inquiries Resolved</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       TRUST BAR — Logo marquee row
+       ============================================================ -->
+  <div class="trust-marquee-wrapper">
+    <div class="trust-marquee-label">Trusted &amp; Powered By</div>
+    <div class="trust-marquee-track">
+      <div class="trust-marquee-inner">
+        <span class="trust-brand"><i class="bi bi-database-fill me-2"></i>MySQL 8</span>
+        <span class="trust-brand"><i class="bi bi-node-plus me-2"></i>Node.js</span>
+        <span class="trust-brand"><i class="bi bi-shield-lock me-2"></i>CSRF Guard</span>
+        <span class="trust-brand"><i class="bi bi-envelope-check me-2"></i>Nodemailer</span>
+        <span class="trust-brand"><i class="bi bi-lock me-2"></i>Bcrypt</span>
+        <span class="trust-brand"><i class="bi bi-cloud-check me-2"></i>Express 4</span>
+        <span class="trust-brand"><i class="bi bi-bootstrap me-2"></i>Bootstrap 5</span>
+        <span class="trust-brand"><i class="bi bi-lightning-charge me-2"></i>GSAP 3</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="trust-brand"><i class="bi bi-database-fill me-2"></i>MySQL 8</span>
+        <span class="trust-brand"><i class="bi bi-node-plus me-2"></i>Node.js</span>
+        <span class="trust-brand"><i class="bi bi-shield-lock me-2"></i>CSRF Guard</span>
+        <span class="trust-brand"><i class="bi bi-envelope-check me-2"></i>Nodemailer</span>
+        <span class="trust-brand"><i class="bi bi-lock me-2"></i>Bcrypt</span>
+        <span class="trust-brand"><i class="bi bi-cloud-check me-2"></i>Express 4</span>
+        <span class="trust-brand"><i class="bi bi-bootstrap me-2"></i>Bootstrap 5</span>
+        <span class="trust-brand"><i class="bi bi-lightning-charge me-2"></i>GSAP 3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SERVICES SECTION — Gradient Border Cards
+       ============================================================ -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">Enterprise Capabilities</span>
+        <h2 class="section-title">Specialized Services Tailored<br>to Your Vision</h2>
+        <p class="section-desc">Choose from our dedicated technology practices or submit a custom inquiry for end-to-end technical execution.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- 1. Web Development -->
+        <div class="col-md-6 col-lg-4 reveal-up" style="--delay:0.0s;">
+          <div class="service-card sc-blue">
+            <div class="service-card-glow"></div>
+            <div class="service-icon si-blue"><i class="bi bi-code-slash"></i></div>
+            <h3 class="service-title">Web Development</h3>
+            <p class="service-text">Custom, high-throughput web applications engineered with modern standards, top-tier performance, and scalable cloud architectures.</p>
+            <button type="button" class="service-select-btn" data-service="Web Development">
+              Inquire for Web Development &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Software Development -->
+        <div class="col-md-6 col-lg-4 reveal-up" style="--delay:0.07s;">
+          <div class="service-card sc-violet">
+            <div class="service-card-glow"></div>
+            <div class="service-icon si-violet"><i class="bi bi-cpu"></i></div>
+            <h3 class="service-title">Software Development</h3>
+            <p class="service-text">Enterprise backends, RESTful microservices, and robust database architectures built for fault tolerance and mission-critical reliability.</p>
+            <button type="button" class="service-select-btn" data-service="Software Development">
+              Inquire for Software Development &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. UI/UX Design -->
+        <div class="col-md-6 col-lg-4 reveal-up" style="--delay:0.14s;">
+          <div class="service-card sc-pink">
+            <div class="service-card-glow"></div>
+            <div class="service-icon si-pink"><i class="bi bi-palette"></i></div>
+            <h3 class="service-title">UI/UX Design</h3>
+            <p class="service-text">Research-driven interfaces and comprehensive design systems crafted for intuitive navigation, accessibility, and delightful user journeys.</p>
+            <button type="button" class="service-select-btn" data-service="UI/UX Design">
+              Inquire for UI/UX Design &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Digital Marketing -->
+        <div class="col-md-6 col-lg-4 reveal-up" style="--delay:0.21s;">
+          <div class="service-card sc-teal">
+            <div class="service-card-glow"></div>
+            <div class="service-icon si-teal"><i class="bi bi-graph-up-arrow"></i></div>
+            <h3 class="service-title">Digital Marketing</h3>
+            <p class="service-text">Data-driven growth strategies, conversion rate optimization, analytics setups, and omnichannel acquisition campaigns.</p>
+            <button type="button" class="service-select-btn" data-service="Digital Marketing">
+              Inquire for Digital Marketing &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. IT Consulting -->
+        <div class="col-md-6 col-lg-4 reveal-up" style="--delay:0.28s;">
+          <div class="service-card sc-amber">
+            <div class="service-card-glow"></div>
+            <div class="service-icon si-amber"><i class="bi bi-diagram-3"></i></div>
+            <h3 class="service-title">IT Consulting</h3>
+            <p class="service-text">Strategic technology roadmapping, cloud migration advisory, security audits, and infrastructure modernization strategies.</p>
+            <button type="button" class="service-select-btn" data-service="IT Consulting">
+              Inquire for IT Consulting &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. Other Services -->
+        <div class="col-md-6 col-lg-4 reveal-up" style="--delay:0.35s;">
+          <div class="service-card sc-slate">
+            <div class="service-card-glow"></div>
+            <div class="service-icon si-slate"><i class="bi bi-layers"></i></div>
+            <h3 class="service-title">Other Services</h3>
+            <p class="service-text">Bespoke technical consultations, API integrations, automated pipeline engineering, and specialized technical problem-solving.</p>
+            <button type="button" class="service-select-btn" data-service="Other Services">
+              Inquire for Other Services &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW IT WORKS — Connected Timeline Steps
+       ============================================================ -->
+  <section id="how-it-works" class="how-it-works-section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">Lifecycle Transparency</span>
+        <h2 class="section-title">How Your Inquiry is Managed</h2>
+        <p class="section-desc">From initial intake to completed resolution, our three-stage process ensures clear accountability and communication.</p>
+      </div>
+
+      <div class="steps-timeline-wrapper">
+        <!-- Connecting line -->
+        <div class="steps-connecting-line"></div>
+
+        <div class="row g-4">
+          <div class="col-md-4 reveal-up" style="--delay:0s;">
+            <div class="step-card">
+              <div class="step-icon-ring">
+                <div class="step-number">1</div>
+              </div>
+              <div class="step-connector-dot"></div>
+              <h3 class="step-title">Submit Your Inquiry</h3>
+              <p class="step-desc">Fill out our secured client inquiry form. You instantly receive a unique tracking identifier and automatic email confirmation.</p>
+              <div class="step-badge"><i class="bi bi-check-circle-fill"></i> Instant ID Issued</div>
+            </div>
+          </div>
+
+          <div class="col-md-4 reveal-up" style="--delay:0.1s;">
+            <div class="step-card">
+              <div class="step-icon-ring ring-active">
+                <div class="step-number">2</div>
+              </div>
+              <div class="step-connector-dot"></div>
+              <h3 class="step-title">Our Team Reviews</h3>
+              <p class="step-desc">Our technical leads evaluate your project requirements, scope, timeline, and architectural prerequisites.</p>
+              <div class="step-badge badge-info-soft"><i class="bi bi-search"></i> Within 24hrs</div>
+            </div>
+          </div>
+
+          <div class="col-md-4 reveal-up" style="--delay:0.2s;">
+            <div class="step-card">
+              <div class="step-icon-ring ring-complete">
+                <div class="step-number">3</div>
+              </div>
+              <div class="step-connector-dot"></div>
+              <h3 class="step-title">Active Management</h3>
+              <p class="step-desc">Track status updates in real-time as your inquiry transitions through In Progress to Completed with full transparency.</p>
+              <div class="step-badge badge-success-soft"><i class="bi bi-geo-alt-fill"></i> Real-Time Tracking</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CUSTOMER INQUIRY FORM SECTION
+       ============================================================ -->
+  <section id="inquiry-form" class="inquiry-form-section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="section-header mb-4 reveal-up">
+            <span class="section-tag">Let's Connect</span>
+            <h2 class="section-title">Submit Your Client Inquiry</h2>
+            <p class="section-desc">Provide your project details below. Our team typically reviews and responds within one business day.</p>
+          </div>
+
+          <!-- Dynamic Result Box -->
+          <div id="inquiryResultBox" class="mb-4 d-none"></div>
+
+          <div class="form-wrapper-card reveal-up" style="--delay:0.1s;">
+            <form id="customerInquiryForm" novalidate>
+              <div class="row g-3">
+                <!-- Full Name -->
+                <div class="col-md-6">
+                  <label for="inquiryName" class="form-label">Full Name <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="inquiryName" placeholder="e.g. Sarah Jenkins" required autocomplete="name">
+                  <div class="invalid-feedback">Full name is required (2–150 characters).</div>
+                </div>
+
+                <!-- Email Address -->
+                <div class="col-md-6">
+                  <label for="inquiryEmail" class="form-label">Email Address <span class="required">*</span></label>
+                  <input type="email" class="form-control" id="inquiryEmail" placeholder="e.g. sarah@company.com" required autocomplete="email">
+                  <div class="invalid-feedback">Please provide a valid email address.</div>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="col-md-6">
+                  <label for="inquiryPhone" class="form-label">Phone Number <span class="required">*</span></label>
+                  <input type="tel" class="form-control" id="inquiryPhone" placeholder="e.g. +91 9876543210 or +1 415 555 0192" required autocomplete="tel">
+                  <div class="invalid-feedback">Please provide a valid phone number.</div>
+                </div>
+
+                <!-- Service Selection -->
+                <div class="col-12">
+                  <label for="inquiryService" class="form-label">Service Practice <span class="required">*</span></label>
+                  <div class="service-pills-wrap" id="servicePillsContainer">
+                    <button type="button" class="service-pill-chip" data-service="Web Development"><i class="bi bi-code-slash me-1"></i> Web Development</button>
+                    <button type="button" class="service-pill-chip" data-service="Software Development"><i class="bi bi-cpu me-1"></i> Software Development</button>
+                    <button type="button" class="service-pill-chip" data-service="UI/UX Design"><i class="bi bi-palette me-1"></i> UI/UX Design</button>
+                    <button type="button" class="service-pill-chip" data-service="Digital Marketing"><i class="bi bi-graph-up-arrow me-1"></i> Digital Marketing</button>
+                    <button type="button" class="service-pill-chip" data-service="IT Consulting"><i class="bi bi-diagram-3 me-1"></i> IT Consulting</button>
+                    <button type="button" class="service-pill-chip" data-service="Other Services"><i class="bi bi-layers me-1"></i> Other Services</button>
+                  </div>
+                  <select class="form-select" id="inquiryService" required>
+                    <option value="" selected disabled>Select a service or click a pill above...</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Software Development">Software Development</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
+                    <option value="Digital Marketing">Digital Marketing</option>
+                    <option value="IT Consulting">IT Consulting</option>
+                    <option value="Other Services">Other Services</option>
+                  </select>
+                  <div class="invalid-feedback">Please select a service from the list.</div>
+                </div>
+
+                <!-- Message -->
+                <div class="col-12">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label for="inquiryMessage" class="form-label mb-0">Inquiry Message <span class="required">*</span></label>
+                    <small class="text-muted" id="msgCharCounter">0 / 2000 chars</small>
+                  </div>
+                  <textarea class="form-control" id="inquiryMessage" rows="5" maxlength="2000" placeholder="Describe your project, objectives, scope, or questions (min. 10 characters)..." required></textarea>
+                  <div class="invalid-feedback">Message must be at least 10 characters long.</div>
+                </div>
+
+                <!-- Consent -->
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="inquiryConsent" checked>
+                    <label class="form-check-label" for="inquiryConsent">
+                      I consent to receiving transactional status notifications via email and SMS regarding this inquiry.
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="col-12 pt-2">
+                  <button type="submit" class="btn btn-primary-custom w-100 py-3 fs-6" id="btnSubmitInquiry">
+                    <i class="bi bi-send-fill me-2"></i> Submit Inquiry Securely
+                  </button>
+                  <!-- Form Trust Micro-Badges -->
+                  <div class="form-trust-badges-row">
+                    <span><i class="bi bi-shield-lock-fill text-teal"></i> 256-Bit SSL Encrypted</span>
+                    <span><i class="bi bi-lightning-charge-fill text-amber"></i> Instant Tracking ID</span>
+                    <span><i class="bi bi-envelope-check-fill text-success"></i> Auto-ACK Delivery</span>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="footer-brand" href="/">INQU<span style="color: var(--primary);">IRO</span></a>
+          <p class="footer-desc">
+            Smarter Inquiries. Better Relationships. A robust enterprise inquiry and client management platform built with Node.js, Express, and MySQL.
+          </p>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h4 class="footer-title">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#inquiry-form">Submit Inquiry</a></li>
+            <li><a href="/track-inquiry">Track Status</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h4 class="footer-title">Administration</h4>
+          <ul class="footer-links">
+            <li><a href="/login.html">Admin Sign In</a></li>
+            <li><a href="/admin/dashboard">CRM Dashboard</a></li>
+            <li><a href="/admin/settings">System Settings</a></li>
+            <li><a href="/admin/forgot-password">Reset Password</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <h4 class="footer-title">Inquiry Support Desk</h4>
+          <p class="small text-secondary mb-2"><i class="bi bi-geo-alt me-2"></i> INQUIRO Enterprise Hub, Suite 400</p>
+          <p class="small text-secondary mb-2"><i class="bi bi-envelope me-2"></i> inquiries@inquiro.com</p>
+          <p class="small text-secondary mb-0"><i class="bi bi-telephone me-2"></i> +1 (800) 555-INQU</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 INQUIRO Inc. All rights reserved. Practical Technical Interview Project.</div>
+        <div class="d-flex gap-3">
+          <a href="/track-inquiry" class="text-secondary small">Track Inquiry</a>
+          <a href="/login.html" class="text-secondary small">Admin Portal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button type="button" class="btn-back-to-top" id="btnBackToTop" aria-label="Back to top" title="Scroll to top">
+    <i class="bi bi-arrow-up-short"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="/assets/js/validation.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    /* ── Particle Canvas ── */
+    const canvas = document.getElementById('heroParticleCanvas');
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let raf;
+
+      function resizeCanvas() {
+        const hero = canvas.parentElement;
+        canvas.width = hero.offsetWidth;
+        canvas.height = hero.offsetHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function createParticles(n) {
+        particles = [];
+        for (let i = 0; i < n; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.8 + 0.4,
+            speed: Math.random() * 0.4 + 0.1,
+            angle: Math.random() * Math.PI * 2,
+            opacity: Math.random() * 0.5 + 0.15
+          });
+        }
+      }
+      createParticles(70);
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, idx) => {
+          p.x += Math.cos(p.angle) * p.speed;
+          p.y += Math.sin(p.angle) * p.speed;
+          p.angle += (Math.random() - 0.5) * 0.03;
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = (idx % 3 === 0) ? `rgba(222,134,56,${p.opacity * 0.8})` : `rgba(90,141,150,${p.opacity})`;
+          ctx.fill();
+        });
+        // Draw connecting lines
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if (dist < 100) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(90,141,150,${0.08 * (1 - dist/100)})`;
+              ctx.lineWidth = 0.6;
+              ctx.stroke();
+            }
+          }
+        }
+        raf = requestAnimationFrame(drawParticles);
+      }
+      drawParticles();
+    }
+
+    /* ── Typewriter Cycling Words ── */
+    const cycleWords = ['Inquiry','Client','Project','Challenge','Vision'];
+    let wordIdx = 0;
+    const cycleEl = document.getElementById('heroCycleWord');
+    if (cycleEl) {
+      setInterval(() => {
+        cycleEl.style.opacity = '0';
+        cycleEl.style.transform = 'translateY(-10px)';
+        setTimeout(() => {
+          wordIdx = (wordIdx + 1) % cycleWords.length;
+          cycleEl.textContent = cycleWords[wordIdx];
+          cycleEl.style.opacity = '1';
+          cycleEl.style.transform = 'translateY(0)';
+        }, 350);
+      }, 2500);
+    }
+
+    /* ── Stats Counter Animation ── */
+    function animateCount(el) {
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 1800;
+      const start = performance.now();
+      function step(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target);
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* ── Intersection Observer for Reveal + Stats ── */
+    const revealEls = document.querySelectorAll('.reveal-up, .reveal-right');
+    const statsNums = document.querySelectorAll('.hero-stat-num');
+    let statsAnimated = false;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const delay = parseFloat(e.target.style.getPropertyValue('--delay') || e.target.style.animationDelay || '0');
+          setTimeout(() => e.target.classList.add('revealed'), delay * 1000);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !statsAnimated) {
+          statsAnimated = true;
+          statsNums.forEach(num => animateCount(num));
+        }
+      });
+    }, { threshold: 0.5 });
+
+    revealEls.forEach(el => observer.observe(el));
+    const statsRow = document.querySelector('.hero-stats-row');
+    if (statsRow) statsObserver.observe(statsRow);
+
+    /* ── Console Tabs ── */
+    const tabBtns = document.querySelectorAll('.console-tab-btn');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-pane-custom').forEach(p => p.classList.add('d-none'));
+        const pane = document.getElementById(btn.dataset.tab);
+        if (pane) pane.classList.remove('d-none');
+      });
+    });
+
+    /* ── Floating Chip Animation ── */
+    ['chipNotif1','chipNotif2','chipNotif3'].forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      function floatChip() {
+        el.style.transition = 'transform 3s ease-in-out';
+        el.style.transform = `translateY(${Math.sin(Date.now()/1000 + i*2) * 6}px)`;
+        requestAnimationFrame(floatChip);
+      }
+      floatChip();
+    });
+
+    /* ── Sticky Navbar ── */
+    const glassNav = document.getElementById('mainGlassNavbar');
+    window.addEventListener('scroll', () => {
+      glassNav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    /* ── Hero Quick Track ── */
+    function doHeroTrack() {
+      const val = document.getElementById('heroTrackingInput').value.trim();
+      if (val) window.location.href = '/inquiry-status.html?trackingId=' + encodeURIComponent(val);
+    }
+    document.getElementById('btnHeroQuickTrack').addEventListener('click', doHeroTrack);
+    document.getElementById('heroTrackingInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') doHeroTrack();
+    });
+
+    /* ── Live Hero Inquiry Simulator ── */
+    const btnSimulate = document.getElementById('btnSimulateInquiry');
+    const inquiryList = document.querySelector('#tab-inquiries .d-flex.flex-column');
+    const countBadge = document.getElementById('inquiryCountBadge');
+    const demoInquiries = [
+      { name: 'David Kim', service: 'Mobile App Architecture', code: 'INQ-2026-X9Y8Z7', status: 'Pending', statusClass: 'csb-pending', avatar: 'DK', avatarClass: 'ca-orange' },
+      { name: 'Sarah Lin', service: 'DevOps & Cloud Migration', code: 'INQ-2026-M2N3P4', status: 'In Progress', statusClass: 'csb-progress', avatar: 'SL', avatarClass: 'ca-blue' },
+      { name: 'Carlos Mendez', service: 'Fintech API Security', code: 'INQ-2026-T5R6W7', status: 'Completed', statusClass: 'csb-done', avatar: 'CM', avatarClass: 'ca-green' }
+    ];
+    let simIdx = 0;
+    let totalCount = 5;
+
+    if (btnSimulate && inquiryList) {
+      btnSimulate.addEventListener('click', () => {
+        const item = demoInquiries[simIdx % demoInquiries.length];
+        simIdx++;
+        totalCount++;
+        if (countBadge) countBadge.textContent = totalCount + ' Records';
+
+        const newRow = document.createElement('div');
+        newRow.className = 'console-inquiry-row';
+        newRow.style.opacity = '0';
+        newRow.style.transform = 'translateY(-12px)';
+        newRow.innerHTML = `
+          <div class="console-avatar ${item.avatarClass}">${item.avatar}</div>
+          <div class="flex-grow-1">
+            <strong class="text-dark d-block" style="font-size: 13px;">${item.name} <span class="badge bg-danger-subtle text-danger ms-1" style="font-size: 9px;">NEW</span></strong>
+            <span class="text-muted font-monospace" style="font-size: 11px;">${item.code} &bull; ${item.service}</span>
+          </div>
+          <span class="console-status-badge ${item.statusClass}">${item.status}</span>
+        `;
+        inquiryList.prepend(newRow);
+
+        if (window.gsap) {
+          gsap.to(newRow, { opacity: 1, y: 0, duration: 0.45, ease: 'back.out(1.5)' });
+        } else {
+          newRow.style.opacity = '1';
+          newRow.style.transform = 'translateY(0)';
+        }
+
+        const notifChip = document.getElementById('chipNotif1');
+        if (notifChip) {
+          notifChip.style.transform = 'scale(1.1)';
+          setTimeout(() => { notifChip.style.transform = ''; }, 350);
+        }
+
+        InquiroToast.show('Inquiry Ingested', `Live stream updated: ${item.name} (${item.code})`, 'info');
+      });
+    }
+
+    /* ── 3D Tilt on Console Card ── */
+    const consoleCard = document.querySelector('.mission-control-window');
+    if (consoleCard) {
+      const wrapper = document.querySelector('.hero-mockup-wrapper');
+      wrapper.addEventListener('mousemove', e => {
+        const rect = wrapper.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        consoleCard.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 5}deg) translateY(-6px)`;
+        consoleCard.style.boxShadow = `${-x*20}px ${-y*20}px 50px rgba(90,141,150,0.2), 0 30px 60px rgba(16,24,40,0.15)`;
+      });
+      wrapper.addEventListener('mouseleave', () => {
+        consoleCard.style.transition = 'transform 0.6s ease, box-shadow 0.6s ease';
+        consoleCard.style.transform = '';
+        consoleCard.style.boxShadow = '';
+        setTimeout(() => { consoleCard.style.transition = ''; }, 600);
+      });
+    }
+
+    /* ── Hero Mode Switcher: Constellation ↔ Live Cockpit ── */
+    const btnMode3D = document.getElementById('btnMode3D');
+    const btnModeCockpit = document.getElementById('btnModeCockpit');
+    const view3D = document.getElementById('deckView3D');
+    const viewCockpit = document.getElementById('deckViewCockpit');
+    const btnConsSim = document.getElementById('btnConsSimulate');
+
+    function show3DOrbit() {
+      if (!btnMode3D || !view3D) return;
+      btnMode3D.classList.add('active');
+      btnModeCockpit?.classList.remove('active');
+      view3D.classList.remove('d-none');
+      viewCockpit?.classList.add('d-none');
+    }
+
+    function showCockpitStream() {
+      if (!btnModeCockpit || !viewCockpit) return;
+      btnModeCockpit.classList.add('active');
+      btnMode3D?.classList.remove('active');
+      viewCockpit.classList.remove('d-none');
+      view3D?.classList.add('d-none');
+    }
+
+    if (btnMode3D) btnMode3D.addEventListener('click', show3DOrbit);
+    if (btnModeCockpit) btnModeCockpit.addEventListener('click', showCockpitStream);
+    if (btnConsSim) btnConsSim.addEventListener('click', showCockpitStream);
+
+    /* ── 3D Mouse Parallax Tilt on Glass Deck ── */
+    const deckCard = document.getElementById('heroMockupDeck');
+    const deckWrapper = document.querySelector('.hero-3d-deck-wrapper');
+    if (deckCard && deckWrapper) {
+      deckWrapper.addEventListener('mousemove', e => {
+        const rect = deckWrapper.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        deckCard.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 7}deg) translateY(-4px)`;
+        deckCard.style.boxShadow = `${-x * 24}px ${-y * 24}px 60px rgba(90, 141, 150, 0.22), 0 35px 75px -15px rgba(16, 24, 40, 0.12)`;
+      });
+      deckWrapper.addEventListener('mouseleave', () => {
+        deckCard.style.transition = 'transform 0.5s ease, box-shadow 0.5s ease';
+        deckCard.style.transform = '';
+        deckCard.style.boxShadow = '';
+        setTimeout(() => { deckCard.style.transition = ''; }, 500);
+      });
+    }
+  });
+  </script>
+</body>
+</html>

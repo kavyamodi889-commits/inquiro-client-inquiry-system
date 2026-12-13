@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Settings – INQUIRO CRM</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/logo.svg">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-header">
+        <a class="navbar-brand" href="/dashboard.html">
+          <div class="brand-icon">
+            <svg viewBox="0 0 44 44" class="brand-emblem-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="emblemTeal" x1="6" y1="6" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#73A9B2"/>
+                  <stop offset="60%" stop-color="#5A8D96"/>
+                  <stop offset="100%" stop-color="#3A666E"/>
+                </linearGradient>
+                <linearGradient id="emblemAmber" x1="22" y1="18" x2="40" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFAB5E"/>
+                  <stop offset="50%" stop-color="#DE8638"/>
+                  <stop offset="100%" stop-color="#B86620"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="40" height="40" rx="12" fill="#0F172A"/>
+              <circle cx="20" cy="20" r="11" stroke="url(#emblemTeal)" stroke-width="3" stroke-linecap="round" stroke-dasharray="52 14" stroke-dashoffset="-4"/>
+              <circle cx="20" cy="20" r="3.5" fill="#FFFFFF"/>
+              <circle cx="20" cy="20" r="1.5" fill="#5A8D96"/>
+              <path d="M26 26L34 34M31 24L36 29" stroke="url(#emblemAmber)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polygon points="32,8 33.5,12 36,13.5 33.5,15 32,19 30.5,15 28,13.5 30.5,12" fill="#DE8638"/>
+            </svg>
+          </div>
+          <span class="brand-text">INQU<span class="brand-text-teal">I</span><span class="brand-text-amber">RO</span><span class="brand-text-dot"></span></span>
+        </a>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li class="menu-category">Inquiry Management</li>
+        <li class="sidebar-item">
+          <a href="/dashboard.html" class="sidebar-link">
+            <i class="bi bi-grid-1x2"></i>
+            <span>Overview &amp; Inquiries</span>
+          </a>
+        </li>
+
+        <li class="menu-category mt-3">Administration</li>
+        <li class="sidebar-item">
+          <a href="/admin-settings.html" class="sidebar-link active">
+            <i class="bi bi-sliders"></i>
+            <span>Notification Settings</span>
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/admin-notification-logs.html" class="sidebar-link">
+            <i class="bi bi-journal-text"></i>
+            <span>Audit &amp; Notification Logs</span>
+          </a>
+        </li>
+        <li class="sidebar-item">
+          <a href="/admin-change-password.html" class="sidebar-link">
+            <i class="bi bi-shield-lock"></i>
+            <span>Security &amp; Password</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="admin-profile-compact">
+          <div class="admin-avatar">A</div>
+          <div class="admin-details">
+            <p class="admin-name">Administrator</p>
+            <p class="admin-role">System Settings</p>
+          </div>
+          <a href="/dashboard.html" class="btn btn-sm btn-outline-secondary p-1" title="Back to Dashboard">
+            <i class="bi bi-arrow-left"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <h1 class="topbar-title">Notification Settings &amp; Gateway Integrations</h1>
+        </div>
+        <div class="topbar-actions">
+          <a href="/dashboard.html" class="btn btn-outline-custom btn-sm">
+            &larr; Back to Dashboard
+          </a>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        <div class="row g-4">
+          <!-- Gateway Provider Status Cards -->
+          <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="p-3 rounded-3 bg-primary-subtle text-primary">
+                  <i class="bi bi-envelope-at-fill fs-3"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold text-dark mb-0">Email Delivery Gateway</h5>
+                  <small class="text-secondary">Transactional Email Transport (Nodemailer)</small>
+                </div>
+              </div>
+
+              <div class="mb-3" id="emailProviderStatus">
+                <div class="spinner-border spinner-border-sm text-secondary" role="status"></div>
+              </div>
+
+              <p class="text-secondary small">
+                Configured via environment variables (<code>SMTP_HOST</code>, <code>SMTP_USER</code>, <code>SMTP_PASS</code>). If credentials are not set, transactional emails run in simulated test mode and are logged into MySQL without error.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="p-3 rounded-3 bg-info-subtle text-info">
+                  <i class="bi bi-chat-dots-fill fs-3"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold text-dark mb-0">SMS Delivery Gateway</h5>
+                  <small class="text-secondary">Modular Cellular Gateway (Twilio / Gateway)</small>
+                </div>
+              </div>
+
+              <div class="mb-3" id="smsProviderStatus">
+                <div class="spinner-border spinner-border-sm text-secondary" role="status"></div>
+              </div>
+
+              <p class="text-secondary small">
+                Configured via environment variables (<code>TWILIO_ACCOUNT_SID</code>, <code>TWILIO_AUTH_TOKEN</code>, <code>TWILIO_PHONE_NUMBER</code>). Supports Indian (+91) and international numbers.
+              </p>
+            </div>
+          </div>
+
+          <!-- Configuration Form -->
+          <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+              <h5 class="fw-bold text-dark mb-3">Automated Trigger Preferences</h5>
+              <p class="text-secondary small mb-4">Choose which system events automatically dispatch notifications to clients.</p>
+
+              <form id="notificationSettingsForm">
+                <div class="row g-4">
+                  <!-- Channels -->
+                  <div class="col-md-6">
+                    <h6 class="fw-bold text-dark mb-3">Active Notification Channels</h6>
+
+                    <div class="form-check form-switch mb-3">
+                      <input class="form-check-input" type="checkbox" role="switch" id="toggleEmailNotifications" checked>
+                      <label class="form-check-label fw-semibold text-dark" for="toggleEmailNotifications">
+                        Enable Email Notifications
+                      </label>
+                      <small class="text-muted d-block">Dispatches branded HTML transactional emails.</small>
+                    </div>
+
+                    <div class="form-check form-switch mb-3">
+                      <input class="form-check-input" type="checkbox" role="switch" id="toggleSmsNotifications">
+                      <label class="form-check-label fw-semibold text-dark" for="toggleSmsNotifications">
+                        Enable SMS Notifications
+                      </label>
+                      <small class="text-muted d-block">Dispatches automated text messages to customer mobile numbers.</small>
+                    </div>
+                  </div>
+
+                  <!-- Events -->
+                  <div class="col-md-6">
+                    <h6 class="fw-bold text-dark mb-3">Event Triggers</h6>
+
+                    <div class="form-check form-switch mb-3">
+                      <input class="form-check-input" type="checkbox" role="switch" id="toggleNotifyOnSubmission" checked>
+                      <label class="form-check-label fw-semibold text-dark" for="toggleNotifyOnSubmission">
+                        Inquiry Received Confirmation
+                      </label>
+                      <small class="text-muted d-block">Sent to customer immediately upon form submission with their tracking ID.</small>
+                    </div>
+
+                    <div class="form-check form-switch mb-3">
+                      <input class="form-check-input" type="checkbox" role="switch" id="toggleNotifyOnStatusChange" checked>
+                      <label class="form-check-label fw-semibold text-dark" for="toggleNotifyOnStatusChange">
+                        Status Update Alerts
+                      </label>
+                      <small class="text-muted d-block">Sent when an administrator changes status between Pending and In Progress.</small>
+                    </div>
+
+                    <div class="form-check form-switch mb-3">
+                      <input class="form-check-input" type="checkbox" role="switch" id="toggleNotifyOnCompletion" checked>
+                      <label class="form-check-label fw-semibold text-dark" for="toggleNotifyOnCompletion">
+                        Inquiry Fulfilled / Completion Notification
+                      </label>
+                      <small class="text-muted d-block">Sent when the inquiry is marked as Completed.</small>
+                    </div>
+                  </div>
+
+                  <div class="col-12 pt-3 border-top">
+                    <button type="submit" class="btn btn-primary-custom" id="btnSaveNotificationSettings">
+                      Save Notification Preferences
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/validation.js"></script>
+  <script src="/assets/js/admin-settings.js"></script>
+</body>
+</html>
