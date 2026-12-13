@@ -1,7 +1,10 @@
 # INQUIRO — Client Inquiry & Management System
 
 > **Enterprise CRM Platform for Client Intake, Real-Time Tracking, and Workflow Administration.**  
-> Built with **Node.js, Express, and MySQL 8**.
+> Built with **Node.js, Express, and PostgreSQL (Neon)** — Deployed on **Vercel**.
+
+**Live Production:** https://inquiro-client-inquiry-system.vercel.app  
+**Repository:** https://github.com/kavyamodi889-commits/inquiro-client-inquiry-system
 
 ---
 
@@ -23,8 +26,8 @@
 |---|---|---|
 | **Runtime** | Node.js | v18.0.0+ |
 | **Framework** | Express | v5.3.0 |
-| **Database** | MySQL | 8.0+ via `mysql2/promise` (connection pooling) |
-| **Authentication** | express-session | Session management with `express-mysql-session` & `bcryptjs` |
+| **Database** | PostgreSQL | Neon / PostgreSQL 15+ via `pg` (connection pooling) |
+| **Authentication** | express-session | Session management with `connect-pg-simple` & `bcryptjs` |
 | **Security** | Helmet & Rate Limit | HTTP security headers, IP-based request throttling, CSRF guard |
 | **Notifications** | Nodemailer | Transactional email dispatch with safe simulation fallback |
 | **Frontend** | Vanilla JS (ES6+) | HTML5, CSS3 Glassmorphism, Bootstrap 5.3, Bootstrap Icons, GSAP 3 |
@@ -36,7 +39,7 @@
 ```
 inquiro/
 ├── database/
-│   ├── client_inquiry_system.sql     # Full MySQL 8 schema DDL & seed data
+│   ├── postgres_schema.sql           # Full PostgreSQL schema DDL & seed data
 │   └── init_db.js                    # Automated database migration runner
 ├── public/
 │   ├── assets/
@@ -54,7 +57,7 @@ inquiro/
 │   ├── test-runner.js                # Automated test runner (20/20 test suite)
 │   └── verify-live.js                # Live server health check
 ├── src/
-│   ├── config/database.js            # MySQL connection pool configuration
+│   ├── config/database.js            # PostgreSQL connection pool configuration
 │   ├── controllers/                  # auth, inquiry, dashboard, settings controllers
 │   ├── middleware/                   # auth, csrf, rateLimit, validation middleware
 │   ├── routes/                       # Express route definitions
@@ -70,7 +73,7 @@ inquiro/
 
 ### 4.1 Prerequisites
 - **Node.js** v18+ installed
-- **MySQL Server** v8.0+ running
+- **PostgreSQL** v15+ (local or cloud, e.g., Neon Postgres)
 
 ### 4.2 Installation
 
@@ -91,12 +94,9 @@ Create a `.env` file in the project root:
 PORT=5000
 NODE_ENV=development
 
-# MySQL Database Configuration
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=your_mysql_password
-DB_NAME=client_inquiry_system
+# PostgreSQL Database Configuration
+DATABASE_URL=postgresql://user:password@host:5432/client_inquiry_system?sslmode=require
+DB_SSL=true
 
 # Security Secrets
 SESSION_SECRET=inquiro_enterprise_session_secret_2026
@@ -207,7 +207,7 @@ node scripts/verify-live.js
 
 ## 9. Security & Production Standards
 
-1. **SQL Injection Defense:** All database queries utilize parameterized prepared statements (`mysql2/promise`).
+1. **SQL Injection Defense:** All database queries utilize parameterized prepared statements (`pg`).
 2. **CSRF Mitigation:** Double-submit cookie verification enforced across all mutating endpoints.
 3. **Session Hardening:** `httpOnly: true`, `sameSite: 'lax'` cookies with session regeneration upon login.
 4. **Rate Limiting:** Brute-force and spam mitigation on inquiry submission and authentication endpoints.
