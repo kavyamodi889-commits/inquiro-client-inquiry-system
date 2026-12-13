@@ -19,7 +19,8 @@ const dbConfig = {
   enableKeepAlive: true,
   keepAliveInitialDelay: 10000,
   timezone: 'Z',
-  dateStrings: true
+  dateStrings: true,
+  ...(process.env.DB_SSL === 'true' ? { ssl: { rejectUnauthorized: false } } : {})
 };
 
 const pool = mysql.createPool(dbConfig);
