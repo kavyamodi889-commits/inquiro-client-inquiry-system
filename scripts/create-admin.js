@@ -3,10 +3,8 @@
  * Usage: node scripts/create-admin.js "<name>" "<email>" "<password>"
  */
 
-const path = require('path');
 const bcrypt = require('bcryptjs');
-const mysql = require('mysql2/promise');
-require('dotenv').config({ path: path.join(__dirname, '../.env') });
+const { pool } = require('../src/config/database');
 
 async function createAdmin() {
   const args = process.argv.slice(2);
@@ -28,13 +26,7 @@ async function createAdmin() {
 
   console.log(`--- Creating / Updating Admin Account: ${email} ---`);
 
-  const connection = await mysql.createConnection({
-    host: process.env.DB_HOST || '127.0.0.1',
-    port: parseInt(process.env.DB_PORT || '3306', 10),
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'client_inquiry_system'
-  });
+  const connection = pool;
 
   try {
     const saltRounds = 10;

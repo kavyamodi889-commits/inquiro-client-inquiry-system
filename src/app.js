@@ -9,10 +9,10 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const cookieParser = require('cookie-parser');
 const session = require('express-session');
-const MySQLStore = require('express-mysql-session')(session);
+const PgSession = require('connect-pg-simple')(session);
 const crypto = require('crypto');
 
-const { dbConfig } = require('./config/database');
+const { pgPool } = require('./config/database');
 const { requireAdmin } = require('./middleware/authMiddleware');
 
 // Route imports
@@ -67,25 +67,12 @@ app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: true, limit: '100kb' }));
 app.use(cookieParser());
 
-// Persistent MySQL Session Store
-const sessionStore = new MySQLStore({
-  host: dbConfig.host,
-  port: dbConfig.port,
-  user: dbConfig.user,
-  password: dbConfig.password,
-  database: dbConfig.database,
-  clearExpired: true,
-  checkExpirationInterval: 900000, // 15 minutes
-  expiration: 86400000, // 1 day
-  createDatabaseTable: true,
-  schema: {
-    tableName: 'sessions',
-    columnNames: {
-      session_id: 'session_id',
-      expires: 'expires',
-      data: 'data'
-    }
-  }
+// Persistent PostgreSQL Session Store
+const sessionStore = new PgSession({
+  pool: pgPool,
+  tableName: 'sessions',
+  createTableIfMissing: true,
+  pruneSessionInterval: 900 // 15 minutes
 });
 
 // Configure Session Middleware

@@ -153,10 +153,10 @@ async function forgotPassword(req, res) {
         [admin.id]
       );
 
-      // Insert reset token with SQL-native DATE_ADD
+      // Insert reset token with SQL-native interval
       await pool.execute(
         `INSERT INTO password_reset_tokens (admin_id, token_hash, expires_at, created_at)
-         VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 1 HOUR), NOW())`,
+         VALUES (?, ?, NOW() + INTERVAL '1 hour', NOW())`,
         [admin.id, tokenHash]
       );
 
@@ -195,7 +195,7 @@ async function resetPassword(req, res) {
 
     const [tokenRows] = await pool.execute(
       `SELECT id, admin_id, expires_at, used_at,
-              TIMESTAMPDIFF(SECOND, NOW(), expires_at) as remaining_seconds 
+              EXTRACT(EPOCH FROM (expires_at - NOW()))::integer AS remaining_seconds 
        FROM password_reset_tokens 
        WHERE token_hash = ? 
        LIMIT 1`,
@@ -243,7 +243,7 @@ async function resetPassword(req, res) {
 
     // Invalidate sessions
     try {
-      await pool.execute('DELETE FROM sessions WHERE data LIKE ?', [`%"adminId":${tokenRecord.admin_id}%`]);
+      await pool.execute('DELETE FROM sessions WHERE sess::text LIKE ?', [`%"adminId":${tokenRecord.admin_id}%`]);
     } catch (e) {
       // Non-critical session cleanup error
     }

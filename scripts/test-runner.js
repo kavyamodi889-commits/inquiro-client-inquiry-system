@@ -5,7 +5,7 @@
 
 const http = require('http');
 const path = require('path');
-const mysql = require('mysql2/promise');
+require('dotenv').config({ path: path.join(__dirname, '../.env.local') });
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
 const app = require('../src/app');
@@ -504,7 +504,7 @@ async function runTests() {
 
       // Look in notification logs for the simulated OTP code
       const [logs] = await pool.execute(
-        'SELECT id, recipient, error_message FROM notification_logs WHERE inquiry_id = ? AND event_type = "CUSTOMER_OTP_VERIFICATION" ORDER BY id DESC LIMIT 1',
+        "SELECT id, recipient, error_message FROM notification_logs WHERE inquiry_id = ? AND event_type = 'CUSTOMER_OTP_VERIFICATION' ORDER BY id DESC LIMIT 1",
         [testInquiryId]
       );
       if (logs.length === 0) {

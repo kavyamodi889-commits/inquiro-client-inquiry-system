@@ -17,7 +17,7 @@ async function getStats(req, res) {
       SELECT 
         COUNT(*) AS total,
         SUM(CASE WHEN status = 'Pending' THEN 1 ELSE 0 END) AS pending,
-        SUM(CASE WHEN status = 'In Progress' THEN 1 ELSE 0 END) AS inProgress,
+        SUM(CASE WHEN status = 'In Progress' THEN 1 ELSE 0 END) AS "inProgress",
         SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END) AS completed
       FROM inquiries;
     `);
@@ -61,7 +61,7 @@ async function getInquiries(req, res) {
 
     // Search by customer name or email (partial matching)
     if (search) {
-      whereClauses.push('(name LIKE ? OR email LIKE ? OR tracking_id LIKE ?)');
+      whereClauses.push('(name ILIKE ? OR email ILIKE ? OR tracking_id ILIKE ?)');
       const wildcard = `%${search}%`;
       queryParams.push(wildcard, wildcard, wildcard);
     }

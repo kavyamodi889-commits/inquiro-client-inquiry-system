@@ -183,11 +183,11 @@ async function requestTrackingOtp(req, res) {
       [inquiry.id]
     );
 
-    // Save hashed OTP with SQL-native DATE_ADD to avoid JS/MySQL timezone mismatch
+    // Save hashed OTP with SQL-native interval to avoid JS/DB timezone mismatch
     await pool.execute(
       `INSERT INTO customer_verification_otps 
         (inquiry_id, otp_hash, recipient, attempts, expires_at, created_at)
-       VALUES (?, ?, ?, 0, DATE_ADD(NOW(), INTERVAL 10 MINUTE), NOW())`,
+       VALUES (?, ?, ?, 0, NOW() + INTERVAL '10 minutes', NOW())`,
       [inquiry.id, otpHash, inquiry.email]
     );
 
@@ -254,7 +254,7 @@ async function verifyTrackingOtp(req, res) {
     // Find active OTP record
     const [otpRows] = await pool.execute(
       `SELECT id, otp_hash, attempts, expires_at, verified_at,
-              TIMESTAMPDIFF(SECOND, NOW(), expires_at) as remaining_seconds
+              EXTRACT(EPOCH FROM (expires_at - NOW()))::integer AS remaining_seconds
        FROM customer_verification_otps 
        WHERE inquiry_id = ? 
        ORDER BY id DESC 

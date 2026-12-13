@@ -131,7 +131,7 @@ async function getNotificationLogs(req, res) {
     }
 
     if (search) {
-      whereClauses.push('(recipient LIKE ? OR event_type LIKE ? OR error_message LIKE ?)');
+      whereClauses.push('(recipient ILIKE ? OR event_type ILIKE ? OR error_message ILIKE ?)');
       const wild = `%${search}%`;
       queryParams.push(wild, wild, wild);
     }
